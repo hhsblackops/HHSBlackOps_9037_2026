@@ -141,14 +141,10 @@ class ModuleConstants:
         Translation2d(-half_length, -half_width),  # Back Right
     ]
 
-class WoodConstants:
-    wood_intake_id = 14
-    wood_intake_encoder_id = 14
-    
-class LovelyLauncherConstants:
-    launcher_id = 10
-    launcher_encoder_id = 10
-class LovelyIntakeConstants:
-    feeding_id = 11
-    feeding_encoder_id = 11
+class TurretConstants:
+    turret_launch_id = 10
+    turret_rotate_id = 16
+
+class ClimbConstants:
+    climber_motor_id = 17
 
