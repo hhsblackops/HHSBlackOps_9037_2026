@@ -141,9 +141,9 @@ class ModuleConstants:
         Translation2d(-half_length, -half_width),  # Back Right
     ]
 
-class TurretConstants:
-    turret_launch_id = 10
-    turret_rotate_id = 16
+class LauncherConstants:
+    launch_launch_id = 10
+    launch_feed_id = 16
 
 class ClimbConstants:
     climber_motor_id = 17

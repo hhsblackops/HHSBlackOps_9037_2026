@@ -6,8 +6,10 @@ from subsystems.limelight_camera import LimelightCamera
 from wpilib import DriverStation, Timer
 from helpers.custom_hid import CustomHID
 from helpers.pose_estimator import PoseEstimator
+from commands.turn_to_apriltag import TurnToAprilTag
 from subsystems.launchersubsystem import LaunchetyLauncherSubsystem
 from subsystems.launchersubsystem import Shoot
+from subsystems.freaking_feeder import FreakingFeederSubsystem, Feed
 
 
 class RobotContainer:
@@ -35,7 +37,6 @@ class RobotContainer:
         self.robot_drive.setDefaultCommand(commands2.cmd.run(
             lambda: self.robot_drive.drive_2ok(
                 self.driver_controller_raw.get_axis_squared("LY", 0.06) * -5.06,
-                #TRYING THIS AS A NEGATIVE TO SEE WHAT HAPPENS
                 self.driver_controller_raw.get_axis_squared("LX", 0.06) * 5.06,
                 self.driver_controller_raw.get_axis_squared("RX", 0.06) * (7 * 2 * math.pi),
                 True
@@ -127,3 +128,14 @@ class RobotContainer:
         """
         button.Trigger(lambda: self.driver_controller_raw.get_button("A")).whileTrue(
             Shoot(self.launcher, .6))
+        
+        button.Trigger(lambda: self.driver_controller_raw.get_button("B")).whileTrue(
+            Feed(self.feed, .6))
+
+        # Hold button to face any tag
+        button.Trigger(lambda: self.driver_controller_raw.get_button("X")).whileTrue(
+            TurnToAprilTag(self.robot_drive, self.camera, max_tx_deg_for_finish=1.0))
+
+        # Or: face ONLY tag 7
+        button.Trigger(lambda: self.driver_controller_raw.get_button("Y")).whileTrue(
+            TurnToAprilTag(self.robot_drive, self.camera, max_tx_deg_for_finish=1.0, target_tag_id=7))

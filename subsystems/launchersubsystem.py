@@ -3,12 +3,12 @@ import time
 import rev
 from navx import AHRS
 import commands2
-from constants import TurretConstants
+from constants import LauncherConstants
 
 class LaunchetyLauncherSubsystem(commands2.Subsystem):
     def __init__(self):
         
-        self.LoveL = rev.SparkMax(TurretConstants.turret_launch_id, rev.SparkMax.MotorType.kBrushless)
+        self.LoveL = rev.SparkMax(LauncherConstants.launch_launch_id, rev.SparkMax.MotorType.kBrushless)
 
     def set_speed(self, speed:float):
         
