@@ -2,11 +2,11 @@ import commands2
 import math
 from commands2 import button
 from subsystems.drivesubsystem import DriveSubsystem
-from subsystems.limelight_camera import LimelightCamera
+#from subsystems.limelight_camera import LimelightCamera
 from wpilib import DriverStation, Timer
 from helpers.custom_hid import CustomHID
 from helpers.pose_estimator import PoseEstimator
-from commands.turn_to_apriltag import TurnToAprilTag
+#from commands.turn_to_apriltag import TurnToAprilTag
 from subsystems.launchersubsystem import LaunchetyLauncherSubsystem
 from subsystems.launchersubsystem import Shoot
 from subsystems.freaking_feeder import FreakingFeederSubsystem, Feed
@@ -25,9 +25,10 @@ class RobotContainer:
         self.timer.start()
         self.pose_estimator = PoseEstimator()
         self.robot_drive = DriveSubsystem(self.timer, self.pose_estimator)
-        self.camera = LimelightCamera("limelight-pickup")
+        #self.camera = LimelightCamera("limelight-pickup")
 
         self.launcher = LaunchetyLauncherSubsystem
+        self.feed = FreakingFeederSubsystem
 
         # Setup driver & operator controllers.
         self.driver_controller_raw = CustomHID(0, "xbox")
@@ -132,6 +133,7 @@ class RobotContainer:
         button.Trigger(lambda: self.driver_controller_raw.get_button("B")).whileTrue(
             Feed(self.feed, .6))
 
+        """
         # Hold button to face any tag
         button.Trigger(lambda: self.driver_controller_raw.get_button("X")).whileTrue(
             TurnToAprilTag(self.robot_drive, self.camera, max_tx_deg_for_finish=1.0))
@@ -139,3 +141,4 @@ class RobotContainer:
         # Or: face ONLY tag 7
         button.Trigger(lambda: self.driver_controller_raw.get_button("Y")).whileTrue(
             TurnToAprilTag(self.robot_drive, self.camera, max_tx_deg_for_finish=1.0, target_tag_id=7))
+        """

@@ -80,48 +80,28 @@ class OIConstants:
 
 class ModuleConstants:
 
-    fr_drive_id = 8
-    # Was 6
+    fr_drive_id = 20
+    # Was 8
     fr_turn_id = 9
-    # Was 4
     fr_encoder_id = 2
     fr_zero_offset = 58.36/360
-    #2nd Time Gave out 205.95
-    #Gave out 331.47
-    #Was -223.33 on old robot
-    #Was 53.53
 
     fl_drive_id = 2
-    # Was 6
     fl_turn_id = 3
-    # Was 16
     fl_encoder_id = 3
     fl_zero_offset = 171.82/360
-    #2nd Time gave out 180.85
-    #Gave out 177.69
-    #Was -248.91 on old robot
-
 
     br_drive_id = 18
-    # Was 5
     br_turn_id = 7
-    # Was 3
     br_encoder_id = 1
     br_zero_offset = 42.50/360
-    #2nd time gave us 318.87
-    #It gave us 280.96
-    #Was -53.53
-    #Was -213.53
+
 
     bl_drive_id = 4
-    # Was 8
-    bl_turn_id = 5
-    # Was 2
+    bl_turn_id = 21
+    # Was 5
     bl_encoder_id = 0
     bl_zero_offset = 150.61/360
-    #2nd Time Gave out 29.4
-    #It gave us 280.96
-    #Was -202.85
 
     module_config = ModuleConfig(
         0.0508, 
@@ -142,8 +122,8 @@ class ModuleConstants:
     ]
 
 class LauncherConstants:
-    launch_launch_id = 10
-    launch_feed_id = 16
+    launch_launch_id = 8
+    launch_feed_id = 5
 
 class ClimbConstants:
     climber_motor_id = 17
