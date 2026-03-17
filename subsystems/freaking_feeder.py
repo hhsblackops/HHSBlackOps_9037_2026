@@ -1,7 +1,6 @@
 import math
 import time
 import rev
-from navx import AHRS
 import commands2
 from constants import LauncherConstants
 

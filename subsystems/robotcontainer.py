@@ -131,7 +131,7 @@ class RobotContainer:
             Shoot(self.launcher, .6))
         
         button.Trigger(lambda: self.driver_controller_raw.get_button("B")).whileTrue(
-            Feed(self.feed, .6))
+            Feed(self.feed, .2))
 
         """
         # Hold button to face any tag
