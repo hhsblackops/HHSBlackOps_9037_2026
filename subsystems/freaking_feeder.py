@@ -7,7 +7,7 @@ from constants import LauncherConstants
 class FreakingFeederSubsystem(commands2.Subsystem):
     def __init__(self):
         
-        self.FrFeed = rev.SparkMax(LauncherConstants.launch_launch_id, rev.SparkMax.MotorType.kBrushless)
+        self.FrFeed = rev.SparkMax(LauncherConstants.launch_feed_id, rev.SparkMax.MotorType.kBrushless)
 
     def set_speed(self, speed:float):
         
