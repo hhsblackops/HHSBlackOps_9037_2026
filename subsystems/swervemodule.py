@@ -68,8 +68,8 @@ class SwerveModule:
         self.set_relative_start()
 
         # apply motor configs
-        self.drive_motor.configure(drive_motor_config, rev.SparkFlex.ResetMode.kResetSafeParameters, rev.SparkFlex.PersistMode.kPersistParameters)
-        self.steer_motor.configure(steer_motor_config, rev.SparkMax.ResetMode.kResetSafeParameters, rev.SparkMax.PersistMode.kPersistParameters)
+        self.drive_motor.configure(drive_motor_config, rev.ResetMode.kResetSafeParameters, rev.PersistMode.kPersistParameters)
+        self.steer_motor.configure(steer_motor_config, rev.ResetMode.kResetSafeParameters, rev.PersistMode.kPersistParameters)
 
         #with open("home/lvuser/offsetlog.txt", "a") as log:
         #    log.writelines(f"Creating SwerveModule with drive CAN {dm_id}, steer CAN {sm_id}, enc CAN {analog_channel}")
